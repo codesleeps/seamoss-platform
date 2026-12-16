@@ -67,7 +67,7 @@ def fields(rows, widths=None):
     for r in rows:
         data.append([Paragraph(c, LAB) if c else "" for c in r])
     t = Table(data, colWidths=widths, hAlign="LEFT")
-    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 8.0)]
+    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 7.5)]
     for j in range(1, len(widths), 2):
         cmds.append(("LINEBELOW", (j, 0), (j, -1), 0.45, RULE))
     t.setStyle(TableStyle(cmds))
@@ -79,7 +79,7 @@ def fullrow(rows, widths=None):
     widths = widths or [66 * mm, 108 * mm]
     data = [[Paragraph(c, LAB) if c else "" for c in r] for r in rows]
     t = Table(data, colWidths=widths, hAlign="LEFT")
-    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 9),
                        ("LINEBELOW", (1, 0), (1, -1), 0.45, RULE)]
     t.setStyle(TableStyle(cmds))
     return t
@@ -101,7 +101,7 @@ def ticks(items, cols=2, widths=None):
     rest = (USABLE - cols * tw) / cols
     widths = widths or [tw, rest] * cols
     t = Table(data, colWidths=widths, hAlign="LEFT")
-    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
+    cmds = _style() + [("BOTTOMPADDING", (0, 0), (-1, -1), 2.6),
                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]
     t.setStyle(TableStyle(cmds))
     return t
@@ -133,7 +133,7 @@ def flowables():
     add(box(Paragraph(
         "<b>Measuring with no scales.</b> Pick one mug and one jug and use them for every batch. "
         "Water ratio is by volume: same mug of water as drained moss (1:1), thin to 1:1.5 if it will not turn. "
-        "Yield is the volume in the jug (or the number of filled jars). "
+        "Yield is the volume in the jug (or the number of filled jars). A whole bag is a valid batch unit: measure it in mugs, use it entire, and record it as one trial. "
         "If the moss came in a sealed pack with a printed weight, split the pack into equal mugs and count them: "
         "<b>pack grams ÷ mugs = grams per mug</b> — write that in section 1 and you have a working scale.",
         ParagraphStyle("BOX", fontName="B-Regular", fontSize=7.6, leading=9.8, textColor=INK))))
@@ -143,7 +143,7 @@ def flowables():
                   "cold water only, 6–8 h</font>", SEC))
     add(fields([
         ["Date", "", "Batch code", ""],
-        ["Moss lot / species", "", "Dry moss — mugs (loosely packed)", ""],
+        ["Moss lot / species", "", "Dry moss — mugs (loosely packed) or 1 bag", ""],
         ["Soak water — mugs cold", "", "Hours soaked", ""],
         ["Pack calibration: g per mug", "", "Drained moss — mugs (approx.)", ""],
     ]))

@@ -38,6 +38,13 @@ life, so it needs ~22 jars/week to clear. Chilled jars do not survive a 48 h
 parcel — local pickup/delivery first, or insulated next-day with an ice pack
 (£4–6, dispatch Mon–Wed).
 
+**Freezing** (the standard way to keep a batch fresh): freeze by the lid date at
+−18 °C in 1–2 tbsp portions; keeps ~3 months; thaw in the fridge, use within 5
+days, do not refreeze. It pauses bacteria, it does not kill them. Freezing also
+lifts the sell-through constraint: the Batch planner sheet takes a "frozen shelf
+life beyond the lid date (days)" input (default 90) and recomputes jars/week.
+Label, site and playbook all carry the same wording.
+
 ## Swapping the placeholders
 
 1. **Brand / address / species** — regenerate labels and site images:

@@ -203,8 +203,11 @@ ws3["A14"] = "Contribution per hour of work"; ws3["B14"] = "=IF(B9>0,B13/B9,0)";
 ws3["A15"] = "Lots per 5 kg import"; ws3["B15"] = "=Inputs!B22/B4"
 ws3["A16"] = "Shelf life unopened (days)"; ws3["B16"] = 21; ws3["B16"].fill = fill_in
 ws3["A17"] = "Jars to sell per week to clear a batch before it ages"; ws3["B17"] = "=B6/(B16/7)"; ws3["B17"].number_format = "0.0"
-ws3["A19"] = "Read: if B17 is more than you can realistically sell per week, cut the batch size or freeze the surplus (ice-cube trays, ~3 months)."
-ws3["A19"].font = note
+ws3["A19"] = "Read: if B17 is more than you can realistically sell per week, cut the batch size or freeze the surplus (1–2 tbsp portions, ice-cube trays)."
+ws3["A21"] = "Frozen shelf life beyond the lid date (days)"; ws3["B21"] = 90; ws3["B21"].fill = fill_in; ws3["B21"].number_format = "0"
+ws3["A22"] = "Jars to sell per week with freezing (at 90 days frozen)"; ws3["B22"] = "=B6/((B16+B21)/7)"; ws3["B22"].number_format = "0.0"; ws3["B22"].font = bold
+ws3["A24"] = "Freezing pauses bacteria, it does not kill them: freeze by the lid date at −18 °C, portioned; thaw in the fridge; use within 5 days; do not refreeze."
+ws3["A19"].font = note; ws3["A24"].font = note
 widths(ws3, {"A": 62, "B": 16})
 
 # ---------------- 4. Iodine ----------------

@@ -125,6 +125,8 @@ def make(size_g, width_mm, height_mm, brand, fbo, outpath):
         ("B-SemiBold", f"Ingredients: Water, rehydrated sea moss ({BREW['species']}) {BREW['moss_pct']}%."),
         ("B-Regular", f"Gold sea moss harvested in {BREW['origin']}, rehydrated and cold-blended in the UK."),
         ("B-SemiBold", "Storage: keep refrigerated 0–5 °C. Once opened, use within 5 days."),
+        ("B-SemiBold", "Freezing: freeze by the date on the lid at −18 °C, in portions. Use within 3 months "
+                       "of freezing. Thaw in the fridge and use within 5 days. Do not refreeze."),
         ("B-SemiBold", "Best before: see lid (dd/mm/yyyy).  Batch: see lid."),
         ("B-Regular", "Use: 1–2 tbsp a day in smoothies, juices or straight from the spoon."),
         ("B-SemiBold", "Contains iodine. Do not exceed 2 tbsp a day. Not recommended for children, "

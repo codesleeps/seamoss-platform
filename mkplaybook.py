@@ -7,7 +7,8 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
-                                TableStyle, KeepTogether)
+                                TableStyle, KeepTogether, PageBreak)
+from trialsheet import flowables as sheet_flowables
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
@@ -178,7 +179,10 @@ bullet([
 ])
 note("Two things in this pack are placeholders by design: the brand name and the business name/address on the label, and the species name if the importer says it is not Gracilaria. Change those with the CLI flags; do not print artwork before they are right.")
 S.append(Spacer(1, 6))
-S.append(Paragraph("Files in this pack: labels/sea-moss-gel-label-250g.pdf · labels/sea-moss-gel-label-500g.pdf · out/sea-moss-gel-costing.xlsx (Inputs, Unit economics, Batch planner, Iodine &amp; dose, Launch costs, Price ladder) · mklabels.py · mkcosts.py", SMALL))
+S.append(Paragraph("Files in this pack: labels/sea-moss-gel-label-250g.pdf · labels/sea-moss-gel-label-500g.pdf · out/sea-moss-gel-costing.xlsx (Inputs, Unit economics, Batch planner, Iodine &amp; dose, Launch costs, Price ladder) · out/sea-moss-gel-trial-batch-sheet.pdf · mklabels.py · mkcosts.py · trialsheet.py", SMALL))
+
+S.append(PageBreak())
+S.extend(sheet_flowables())
 
 out = os.path.join(BASE, "out", "sea-moss-gel-playbook.pdf")
 doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
@@ -186,3 +190,10 @@ doc = SimpleDocTemplate(out, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * m
                         title="Sea Moss Gel - production, packing and digital-sales playbook")
 doc.build(S)
 print("wrote", out, os.path.getsize(out), "bytes")
+
+# standalone printable copy of the record sheet (one page, print one per batch)
+sheet = os.path.join(BASE, "out", "sea-moss-gel-trial-batch-sheet.pdf")
+SimpleDocTemplate(sheet, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
+                  topMargin=14 * mm, bottomMargin=12 * mm,
+                  title="Sea Moss Gel - trial-batch record sheet").build(sheet_flowables())
+print("wrote", sheet, os.path.getsize(sheet), "bytes")

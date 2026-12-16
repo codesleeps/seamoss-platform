@@ -100,7 +100,7 @@ table([
     ["4", "Decant", "Fill sterile glass jars, leaving 10 mm headspace. Tap down, wipe rim, lid, label with batch + best-before."],
     ["5", "Chill", "0–5 °C immediately. Gels set in 2–4 h."],
 ], [30, 62, "auto"])
-p("<b>Yield:</b> 28 g dried moss makes about 2–3 cups of gel (roughly 3 jars of 250 g). <b>Wastage:</b> model 5% for trim, spills and test jars. <b>Record every batch</b> — date, lot of raw moss, jars in, water added, jars out, best-before — because if there is ever a problem, that record is your defence.")
+p("<b>Yield:</b> 28 g dried moss makes about 2–3 cups of gel (roughly 3 jars of 250 g). <b>Wastage:</b> model 5% for trim, spills and test jars. <b>Record every batch</b> — date, lot of raw moss, jars in, water added, jars out, best-before — because if there is ever a problem, that record is your defence. The record sheet on the last page measures everything in mugs and millilitres, so a home trial works with no scales: 1 ml of gel ≈ 1 g, a 250 g jar is 250 ml, and the blend step above is already by volume.")
 
 h2("3. Shelf life, storage and the honest claims")
 bullet([

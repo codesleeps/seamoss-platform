@@ -14,7 +14,7 @@ Live demo (noindex, no orders taken):
 | `site/` | Plain static storefront — `index.html`, `styles.css`, `app.js`, fonts, images. No build step, no dependencies. |
 | `mklabels.py` | Generates print-ready label PDFs (3 mm bleed, crop marks, vector text). Placeholder-aware via CLI flags. |
 | `mkplaybook.py` | Generates the A4 production / packing / sales playbook PDF (4 pages; page 4 is the trial-batch record sheet). |
-| `trialsheet.py` | The one-page trial-batch record sheet (tick boxes, blanks, storage checks) — also written standalone to `out/sea-moss-gel-trial-batch-sheet.pdf`. Run directly to rebuild just the sheet. |
+| `trialsheet.py` | The one-page trial-batch record sheet (tick boxes, blanks, storage checks) — also written standalone to `out/sea-moss-gel-trial-batch-sheet.pdf`. Run directly to rebuild just the sheet. Written **volume-first** (mugs + ml, 1 ml gel ≈ 1 g) so a home trial needs no scales; pack-weight ÷ mug count gives g per mug if the moss came in a sealed pack. |
 | `mkcosts.py` | Generates the costing workbook (inputs, unit economics, batch planner, iodine & dose, launch costs, price ladder). |
 | `verify_costs.py` | Evaluates the workbook's formulas without Excel and prints the results. |
 | `labels/` | Output: `sea-moss-gel-label-250g.pdf`, `…-500g.pdf`. |

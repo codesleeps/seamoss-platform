@@ -111,59 +111,75 @@ def rule_gap(h=1):
     return Spacer(1, h)
 
 
+def box(par):
+    t = Table([[par]], colWidths=[USABLE], hAlign="LEFT")
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), CREAM),
+                           ("LINEBEFORE", (0, 0), (0, -1), 2.2, GOLD),
+                           ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                           ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                           ("TOPPADDING", (0, 0), (-1, -1), 5),
+                           ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+    return t
+
+
 def flowables():
     S = []
     add = S.append
 
-    add(Paragraph("Trial-batch record sheet", TITLE))
-    add(Paragraph("Sea moss gel · one sheet per trial batch · print it, fill it in as you go, file it with the batch record "
-                  "· a trial jar is a bench test — never for sale", SUBT))
+    add(Paragraph("Trial-batch record sheet — no scales", TITLE))
+    add(Paragraph("Sea moss gel · one sheet per trial batch · every amount is in mugs and millilitres; "
+                  "1 ml of gel weighs about 1 g, so ml reads as grams · a trial jar is a bench test — never for sale", SUBT))
 
-    # 1. Weigh and soak
-    add(Paragraph("1 &nbsp;Weigh and soak &nbsp;<font size=7.5 color=#4A6B5C>targets for a 30 g trial: 120 g cold water, 6–8 h</font>", SEC))
+    add(box(Paragraph(
+        "<b>Measuring with no scales.</b> Pick one mug and one jug and use them for every batch. "
+        "Water ratio is by volume: same mug of water as drained moss (1:1), thin to 1:1.5 if it will not turn. "
+        "Yield is the volume in the jug (or the number of filled jars). "
+        "If the moss came in a sealed pack with a printed weight, split the pack into equal mugs and count them: "
+        "<b>pack grams ÷ mugs = grams per mug</b> — write that in section 1 and you have a working scale.",
+        ParagraphStyle("BOX", fontName="B-Regular", fontSize=7.6, leading=9.8, textColor=INK))))
+
+    # 1. Measure and soak
+    add(Paragraph("1 &nbsp;Measure and soak &nbsp;<font size=7.5 color=#4A6B5C>one mug of dry moss is the trial unit · "
+                  "cold water only, 6–8 h</font>", SEC))
     add(fields([
         ["Date", "", "Batch code", ""],
-        ["Moss lot / species", "", "Dry moss (g)", ""],
-        ["Soak start (time)", "", "Soak end (time)", ""],
-        ["Hours soaked", "", "Cold water for soak (g)", ""],
-        ["Drained weight (g)", "", "Rehydration (drained \u00f7 dry, \u00d7)", ""],
+        ["Moss lot / species", "", "Dry moss — mugs (loosely packed)", ""],
+        ["Soak water — mugs cold", "", "Hours soaked", ""],
+        ["Pack calibration: g per mug", "", "Drained moss — mugs (approx.)", ""],
     ]))
     add(ticks(["Cold water only — no hot water at any stage",
                "Rinsed in fresh water until no grit",
-               "Soaked 6–8 h, fully rehydrated",
+               "Soaked 6–8 h; moss fully rehydrated, no hard core",
                "Debris / off-colour bits picked out"], cols=2))
 
     # 2. Blend
-    add(Paragraph("2 &nbsp;Blend", SEC))
+    add(Paragraph("2 &nbsp;Blend and measure the yield", SEC))
     add(fields([
-        ["Water added for blending (g)", "", "Blend time (min)", ""],
-        ["Total gel weight (g)", "", "Jars filled (250 g / 500 g)", ""],
+        ["Water added for blending — mugs", "", "Blend time (min)", ""],
+        ["GEL OUT — gel volume (ml)", "", "Jars filled (250 g / 500 g)", ""],
     ]))
-    add(ticks(["Blended 1–3 min, pours like thick cream",
-               "Water at 1:1 to 1:1.5 of drained moss",
-               "No grit left on the tongue",
-               "Same method written down for next time"], cols=2))
+    add(ticks(["Same mug of water as moss volume (1:1)",
+               "Thinned to 1:1.5, pours like thick cream",
+               "Blended 1–3 min, no grit on the tongue",
+               "Volume read off the jug, or counted in filled jars"], cols=2))
 
     # 3. Jar and set
     add(Paragraph("3 &nbsp;Jar and set", SEC))
     add(fields([
-        ["Empty jar weight (g)", "", "Full jar weight (g)", ""],
-        ["Gel out (g) — full minus empty", "", "Time into fridge", ""],
-        ["Fridge temperature (°C)", "", "Set time (h) — target 2–4 h", ""],
+        ["Time into fridge", "", "Fridge temperature (°C)", ""],
+        ["Set time (h) — target 2–4 h", "", "Jars set firm (count)", ""],
     ]))
-    add(ticks(["10 mm headspace left in every jar",
-               "Lid dated (dd/mm/yyyy) and batch-coded",
-               "Gel set firm — holds its shape on a spoon",
-               "Jars in at 0–5 °C straight after filling"], cols=2))
+    add(ticks(["Filled to 10 mm below the rim — same fill every jar",
+               "Each lid dated (dd/mm/yyyy) and batch-coded",
+               "Set firm — holds its shape on a spoon",
+               "Jars straight into 0–5 °C after filling"], cols=2))
 
     # 4. The three numbers
     add(Paragraph("4 &nbsp;The three numbers — the whole point of the trial", SEC))
     add(fields([
-        ["Gel out \u00f7 dry moss (g per g)", "", "Water ratio that gave a set gel", ""],
-        ["Held 5 days opened? (yes / no)", "", "1 kg dry: 250 g jars (count)", ""],
-    ]))
-    add(fields([
-        ["Gel out from 30 g dry (g)", "", "Scaled: 1 kg dry gives (kg)", ""],
+        ["Yield: ml of gel per mug of dry moss", "", "Water ratio that gave a set gel", ""],
+        ["Held 5 days opened? (yes / no)", "", "1 mug dry \u2248 g (from the pack)", ""],
+        ["Gel out from one mug of dry (ml)", "", "10 mugs dry: 250 g jars (count)", ""],
     ]))
 
     # 5. Taste and freeze test
@@ -199,7 +215,9 @@ def flowables():
         ["Signed / date", ""],
     ], widths=[40 * mm, 134 * mm]))
 
-    add(Paragraph("Keep with the batch record. Cold water only · fridge 0–5 °C · 5 days once opened · freeze by the lid date at −18 °C for up to 3 months · thaw in the fridge, use within 5 days · never refreeze.", SMALL))
+    add(Paragraph("No scale needed: 1 ml gel ≈ 1 g and a 250 g jar = 250 ml. Cold water only · fridge 0–5 °C · "
+                  "5 days once opened · freeze by the lid date at −18 °C for up to 3 months · thaw in the fridge, "
+                  "use within 5 days · never refreeze.", SMALL))
     return S
 
 
